@@ -1,0 +1,33 @@
+# Backend (Python)
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/tests/_tmp/
+
+# Runtime data: the local SQLite DB and uploaded evidence are recreated by seeding
+# (backend/data/evaluation.json and backend/data/test_results.json are committed on purpose)
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/uploads/
+
+# Secrets and local env
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/e2e/shots/
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

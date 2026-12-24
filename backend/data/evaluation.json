@@ -1,0 +1,70 @@
+{
+  "model": {
+    "name": "Logistic Regression (standardised inputs, balanced classes)",
+    "version": "risk-logreg-v1",
+    "threshold": 0.5,
+    "trained_at": "2026-12-24T04:10:34+00:00"
+  },
+  "dataset": {
+    "name": "Synthetic journey-context dataset (fictional, seeded)",
+    "samples": 6000,
+    "distressed": 2058,
+    "normal": 3942,
+    "seed": 42,
+    "features": [
+      "manual_trigger",
+      "overdue_minutes",
+      "missed_checkins",
+      "inactivity_minutes",
+      "route_deviation_meters",
+      "night"
+    ],
+    "split": "stratified 70% train / 30% held-out test",
+    "train_size": 4200,
+    "test_size": 1800
+  },
+  "model_metrics": {
+    "accuracy": 0.955,
+    "precision": 0.9379,
+    "recall": 0.9303,
+    "f1": 0.9341,
+    "false_alarm_rate": 0.0321,
+    "confusion_matrix": {
+      "tp": 574,
+      "fp": 38,
+      "tn": 1145,
+      "fn": 43
+    },
+    "support": {
+      "distressed": 617,
+      "normal": 1183
+    },
+    "roc_auc": 0.9868
+  },
+  "baseline": {
+    "name": "Fixed-rule baseline",
+    "rule": "Alert when manual trigger is active OR check-in overdue >= 10 min OR >= 2 missed check-ins",
+    "metrics": {
+      "accuracy": 0.8694,
+      "precision": 0.8248,
+      "recall": 0.7861,
+      "f1": 0.805,
+      "false_alarm_rate": 0.0871,
+      "confusion_matrix": {
+        "tp": 485,
+        "fp": 103,
+        "tn": 1080,
+        "fn": 132
+      },
+      "support": {
+        "distressed": 617,
+        "normal": 1183
+      }
+    }
+  },
+  "notes": [
+    "All records are synthetic; no real journeys or people are represented.",
+    "Distress labels are simulator ground truth, not real-world outcomes.",
+    "A false alarm = a normal journey flagged as possible distress (FP / all normal)."
+  ]
+}

@@ -1,0 +1,40 @@
+﻿# Real-browser end-to-end run — recorded output
+# Date: 2026-12-24
+# Command: node e2e/browser-e2e.cjs (run from frontend/, script: frontend/e2e/browser-e2e.cjs)
+# Stack: Chrome (playwright-core, headless, 1360x900) + vite preview 127.0.0.1:4173 + uvicorn 127.0.0.1:8000 (freshly seeded SQLite)
+
+PASS unauthenticated visit redirects to /login
+PASS one-click demo accounts rendered
+PASS Maya signs in and lands on Home
+PASS discreet Notes tile present
+PASS seeded resolved incident listed on Home
+PASS quick tap on Notes only shows 'No notes saved.'
+PASS journey started and live risk preview loads
+PASS risk score rises after inactivity + deviation + night
+PASS risk explanation text shown
+PASS journey ended cleanly
+PASS press-and-hold opens the 10-second safety countdown
+PASS false alarm cancelled, no alert sent
+PASS countdown expiry sends alerts to authorized guardians
+PASS countdown overlay closes after sending
+PASS delivery status shows Priya Sharma and Arjun Mehta with Sent
+PASS incident detail opens with risk explanation
+PASS note evidence saved and listed as verified
+PASS synthetic voice sample uploaded; integrity verified for 2 items
+PASS tampering detected: verify fails after simulated tamper
+PASS failed evidence shows a Failed checks explanation
+PASS retention: owner deleted all evidence
+PASS report shows chronology, deliveries, audit trail and disclaimer
+PASS guardian inbox shows only readable incidents (seeded #1 + new)
+PASS guardian acknowledges alert -> Delivered
+PASS evaluation dashboard shows model, baseline, live system metrics, test run
+PASS admin sees no raw incident links
+PASS offline switch shows offline banner
+PASS offline trigger is queued instead of sent
+PASS queued offline alert syncs and activates on reconnect
+PASS sync confirmation message shown, queue emptied
+PASS synced incident is listed on Home
+PASS Maya's incident shows Priya's acknowledgement as Delivered
+
+32/32 browser checks passed
+No browser console or page errors.

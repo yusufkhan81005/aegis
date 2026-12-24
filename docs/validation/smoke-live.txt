@@ -1,0 +1,53 @@
+﻿# Live-stack API smoke test — recorded output
+# Date: 2026-12-24
+# Command: backend/.venv/Scripts/python.exe backend/scripts/smoke_live.py
+# Stack: uvicorn 127.0.0.1:8000 (clean seeded SQLite) + vite preview 127.0.0.1:4173
+
+PASS preview serves app shell
+PASS SPA fallback serves deep link
+PASS synthetic voice sample served
+PASS synthetic sketch sample served
+PASS health ok
+PASS demo accounts listed
+PASS logins resolve roles
+PASS journeys readable
+PASS seeded resolved incident present
+PASS seeded report has chronology + evidence + disclaimer
+PASS create journey
+PASS risk preview scores and explains
+PASS trigger creates grace incident with no alerts
+PASS idempotent trigger replay returns same incident
+PASS guardian cannot see grace incident
+PASS cancel during grace -> cancelled, still no alerts
+PASS cancelled false alarm stays hidden from guardian
+PASS activate after grace sends alerts
+PASS activate replay does not duplicate alerts
+PASS guardian now sees active incident
+PASS guardian reads incident risk summary
+PASS guardian does not receive planned_route
+PASS add note evidence with consent
+PASS evidence without consent rejected
+PASS upload synthetic audio evidence
+PASS guardian verify passes before tamper
+PASS guardian can download evidence file
+PASS owner can run tamper demo
+PASS verify fails only for tampered item
+PASS guardian ack marks delivered
+PASS duplicate ack is safe/no-op
+PASS alerted guardian resolves with note
+PASS report built with chronology, integrity, audit trail
+PASS admin denied GET incidents/3
+PASS admin denied GET incidents/report
+PASS admin denied GET incidents/evidence
+PASS admin denied GET evidence/download
+PASS admin can list incident metadata
+PASS un-acked guardian sees incident (alert names them)
+PASS owner deletes all evidence (retention)
+PASS evidence list empty after deletion
+PASS evaluation summary reachable by admin
+PASS system metrics count smoke run
+PASS model evaluation has honest baseline comparison
+PASS invalid token rejected
+PASS guardian cannot trigger an incident
+
+46/46 smoke checks passed

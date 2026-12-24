@@ -1,0 +1,27 @@
+# Render blueprint for the Aegis FastAPI backend (free plan).
+# Deploy from the repo root with "New + > Blueprint", or copy these settings manually.
+services:
+  - type: web
+    name: aegis-safety-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Render generates a strong random secret used for token signing and evidence HMAC.
+      - key: SECRET_KEY
+        generateValue: true
+      # Set this in the Render dashboard after the Vercel frontend is deployed,
+      # e.g. https://your-app.vercel.app (comma-separate multiple origins).
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_MODE
+        value: "true"
+      - key: SEED_ON_STARTUP
+        value: "true"
+      # Free plan uses ephemeral disk: SQLite + uploads reset on redeploy/restart and are
+      # re-seeded with the fictional demo data automatically. No database URL is needed.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Synthetic demo sketch, not a real photo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.6" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <circle cx="520" cy="78" r="34" fill="#fde68a" opacity="0.9"/>
+  <circle cx="508" cy="70" r="34" fill="#1e1b4b" opacity="0.85"/>
+  <g fill="#c7d2fe" opacity="0.8">
+    <circle cx="80" cy="60" r="1.6"/><circle cx="160" cy="100" r="1.2"/><circle cx="240" cy="48" r="1.8"/>
+    <circle cx="330" cy="90" r="1.3"/><circle cx="410" cy="52" r="1.5"/><circle cx="600" cy="120" r="1.3"/>
+    <circle cx="120" cy="150" r="1.1"/><circle cx="290" cy="140" r="1.1"/>
+  </g>
+  <path d="M0 300 L110 250 L200 285 L320 220 L430 270 L540 238 L640 275 L640 400 L0 400 Z" fill="#0f172a"/>
+  <path d="M0 330 C140 300 220 350 340 318 C450 290 540 340 640 310 L640 400 L0 400 Z" fill="#111c36"/>
+  <!-- winding path -->
+  <path d="M40 400 C120 350 190 360 260 330 C330 300 380 300 440 275 C500 250 560 255 610 235" fill="none" stroke="url(#path)" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <path d="M40 400 C120 350 190 360 260 330 C330 300 380 300 440 275 C500 250 560 255 610 235" fill="none" stroke="#78350f" stroke-width="2.5" stroke-dasharray="10 12" stroke-linecap="round"/>
+  <!-- simple street lamp silhouettes -->
+  <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M210 318 L210 262 Q210 252 220 252"/>
+    <path d="M432 278 L432 222 Q432 212 442 212"/>
+  </g>
+  <circle cx="224" cy="254" r="9" fill="#fde68a" opacity="0.9"/>
+  <circle cx="446" cy="214" r="9" fill="#fde68a" opacity="0.9"/>
+  <circle cx="224" cy="254" r="24" fill="#fde68a" opacity="0.15"/>
+  <circle cx="446" cy="214" r="24" fill="#fde68a" opacity="0.15"/>
+  <!-- direction arrow marker -->
+  <g transform="translate(590 222) rotate(-24)">
+    <path d="M0 0 L-26 12 L-18 0 L-26 -12 Z" fill="#fbbf24"/>
+  </g>
+  <!-- synthetic banner -->
+  <rect x="16" y="16" width="318" height="36" rx="10" fill="#020617" opacity="0.82"/>
+  <text x="30" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#e0e7ff">SYNTHETIC SAMPLE — not a real photo</text>
+  <text x="30" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">Fictional evening-walk sketch generated for the Aegis hackathon demo</text>
+</svg>

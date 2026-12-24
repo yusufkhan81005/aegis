@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" width="1240" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Aegis system architecture</title>
+  <desc id="desc">Browser app (React) talks over HTTPS JSON with JWT to a FastAPI server, which uses SQLite, local evidence files, a scikit-learn logistic regression model and committed evaluation data. Offline actions queue in IndexedDB.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c18"/>
+      <stop offset="1" stop-color="#0d1529"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+    </marker>
+    <style>
+      .title { font: 700 25px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .zone { fill: #0f172acc; stroke-width: 1.5; }
+      .zone-title { font: 700 12px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.6px; }
+      .card { fill: #111c33; stroke: #334155; stroke-width: 1.2; }
+      .card-head { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #f1f5f9; }
+      .card-line { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #a8b6cc; }
+      .link-label { font: 600 10.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .step { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #c7d2fe; }
+      .step-text { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .legend { font: 500 11px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+    </style>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1e293b"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1240" height="800" fill="url(#bg)"/>
+  <rect width="1240" height="800" fill="url(#dots)" opacity="0.55"/>
+
+  <!-- heading -->
+  <text class="title" x="30" y="44">Aegis — system architecture</text>
+  <text class="subtitle" x="30" y="67">Hackathon MVP · synthetic data only · simulated in-app guardian alerts · no real emergency-service integration</text>
+
+  <!-- ================= BROWSER ZONE ================= -->
+  <rect class="zone" x="28" y="86" width="340" height="642" rx="18" fill="#0f172a" stroke="#6366f1" stroke-opacity="0.55"/>
+  <text class="zone-title" x="48" y="114" fill="#a5b4fc">BROWSER · REACT + VITE</text>
+
+  <rect class="card" x="48" y="130" width="300" height="104" rx="12" stroke="#6366f1" stroke-opacity="0.45"/>
+  <text class="card-head" x="64" y="154">Role-aware UI</text>
+  <text class="card-line" x="64" y="175">Safety user · Home · Journey simulator</text>
+  <text class="card-line" x="64" y="193">Guardian · Inbox (named alerts only)</text>
+  <text class="card-line" x="64" y="211">Admin · Evaluation + metadata only</text>
+
+  <rect class="card" x="48" y="248" width="300" height="84" rx="12" stroke="#6366f1" stroke-opacity="0.45"/>
+  <text class="card-head" x="64" y="272">Discreet trigger + safety countdown</text>
+  <text class="card-line" x="64" y="292">Hold Notes / Ctrl+Shift+H → 10 s grace</text>
+  <text class="card-line" x="64" y="310">Cancel false alarm  ·  or activate alerts</text>
+
+  <rect class="card" x="48" y="346" width="300" height="88" rx="12" stroke="#f59e0b" stroke-opacity="0.55"/>
+  <text class="card-head" x="64" y="370">Offline outbox · IndexedDB</text>
+  <text class="card-line" x="64" y="390">Queue trigger, check-in, ack, evidence</text>
+  <text class="card-line" x="64" y="408">Ordered sync · idempotent replay</text>
+
+  <rect class="card" x="48" y="448" width="300" height="64" rx="12" stroke="#6366f1" stroke-opacity="0.45"/>
+  <text class="card-head" x="64" y="472">Web Crypto · SHA-256</text>
+  <text class="card-line" x="64" y="492">Fingerprints evidence before upload</text>
+
+  <rect class="card" x="48" y="526" width="300" height="60" rx="12" stroke="#6366f1" stroke-opacity="0.45"/>
+  <text class="card-head" x="64" y="550">Session token + offline flag</text>
+  <text class="card-line" x="64" y="570">JWT in localStorage · simulated offline toggle</text>
+
+  <rect class="card" x="48" y="606" width="300" height="98" rx="12" stroke="#6366f1" stroke-opacity="0.45"/>
+  <text class="card-head" x="64" y="629">Synthetic demo assets</text>
+  <text class="card-line" x="64" y="649">synthetic-voice-note.wav (19.2 kB)</text>
+  <text class="card-line" x="64" y="667">synthetic-sketch.svg</text>
+  <text class="card-line" x="64" y="685">Clearly labelled as fictional samples</text>
+
+  <!-- ================= API ZONE ================= -->
+  <rect class="zone" x="432" y="86" width="420" height="642" rx="18" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <text class="zone-title" x="452" y="114" fill="#67e8f9">API SERVER · FASTAPI /api</text>
+
+  <rect class="card" x="452" y="130" width="380" height="62" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="154">Auth &amp; RBAC</text>
+  <text class="card-line" x="468" y="174">PBKDF2-HMAC-SHA256 (210k) · JWT HS256 · role guards</text>
+
+  <rect class="card" x="452" y="204" width="184" height="76" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="228">Journeys + check-ins</text>
+  <text class="card-line" x="468" y="247">Check-in timer, overdue clock</text>
+  <text class="card-line" x="468" y="264">Missed check-in → auto_checkin</text>
+
+  <rect class="card" x="648" y="204" width="184" height="76" rx="12" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text class="card-head" x="664" y="228">Risk service</text>
+  <text class="card-line" x="664" y="247">Score · level · active factors</text>
+  <text class="card-line" x="664" y="264">Only present signals explained</text>
+
+  <rect class="card" x="452" y="292" width="380" height="80" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="316">Incident lifecycle</text>
+  <text class="card-line" x="468" y="335">trigger → grace → active → resolved</text>
+  <text class="card-line" x="468" y="353">Cancel only in grace · idempotent activate (no duplicate alerts)</text>
+
+  <rect class="card" x="452" y="384" width="184" height="82" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="408">Alerts · simulated</text>
+  <text class="card-line" x="468" y="427">One per active authorized guardian</text>
+  <text class="card-line" x="468" y="444">Sent → Delivered on guardian ack</text>
+
+  <rect class="card" x="648" y="384" width="184" height="82" rx="12" stroke="#34d399" stroke-opacity="0.55"/>
+  <text class="card-head" x="664" y="408">Evidence vault</text>
+  <text class="card-line" x="664" y="427">Client + server SHA-256</text>
+  <text class="card-line" x="664" y="444">Chain hash · HMAC · verify</text>
+
+  <rect class="card" x="452" y="478" width="380" height="64" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="502">Report + audit trail</text>
+  <text class="card-line" x="468" y="522">Chronology · deliveries · integrity · disclaimer · denials logged</text>
+
+  <rect class="card" x="452" y="554" width="380" height="60" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="578">Evaluation summary</text>
+  <text class="card-line" x="468" y="598">Model vs. rule baseline · live counters · last test run</text>
+
+  <rect class="card" x="452" y="626" width="380" height="78" rx="12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text class="card-head" x="468" y="650">Minimum disclosure rules</text>
+  <text class="card-line" x="468" y="669">Guardian sees only incidents with an alert naming them</text>
+  <text class="card-line" x="468" y="687">Admin never gets raw incident, report or evidence bytes</text>
+
+  <!-- ================= DATA ZONE ================= -->
+  <rect class="zone" x="900" y="86" width="312" height="642" rx="18" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text class="zone-title" x="920" y="114" fill="#6ee7b7">DATA &amp; LOCAL MODEL</text>
+
+  <rect class="card" x="920" y="130" width="272" height="118" rx="12" stroke="#34d399" stroke-opacity="0.45"/>
+  <text class="card-head" x="936" y="154">SQLite database</text>
+  <text class="card-line" x="936" y="175">users · guardian_links · journeys</text>
+  <text class="card-line" x="936" y="193">incidents · alerts · evidence</text>
+  <text class="card-line" x="936" y="211">audit_logs</text>
+  <text class="card-line" x="936" y="232">backend/data/aegis.db</text>
+
+  <rect class="card" x="920" y="262" width="272" height="72" rx="12" stroke="#34d399" stroke-opacity="0.45"/>
+  <text class="card-head" x="936" y="286">Evidence files · local disk</text>
+  <text class="card-line" x="936" y="305">backend/data/uploads/&lt;incident&gt;/</text>
+  <text class="card-line" x="936" y="322">Notes + synthetic sample files</text>
+
+  <rect class="card" x="920" y="348" width="272" height="96" rx="12" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text class="card-head" x="936" y="372">scikit-learn pipeline</text>
+  <text class="card-line" x="936" y="391">StandardScaler → LogisticRegression</text>
+  <text class="card-line" x="936" y="409">app/ml/model.joblib</text>
+  <text class="card-line" x="936" y="427">6 permitted context signals only</text>
+
+  <rect class="card" x="920" y="458" width="272" height="76" rx="12" stroke="#34d399" stroke-opacity="0.45"/>
+  <text class="card-head" x="936" y="482">Committed evaluation evidence</text>
+  <text class="card-line" x="936" y="501">data/evaluation.json</text>
+  <text class="card-line" x="936" y="518">data/test_results.json</text>
+
+  <rect class="card" x="920" y="548" width="272" height="82" rx="12" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text class="card-head" x="936" y="572">Server secret · env</text>
+  <text class="card-line" x="936" y="591">SECRET_KEY signs JWTs and</text>
+  <text class="card-line" x="936" y="608">evidence HMACs; generated by</text>
+  <text class="card-line" x="936" y="625">Render on deploy</text>
+
+  <!-- ================= CONNECTIONS BROWSER <-> API ================= -->
+  <line x1="368" y1="182" x2="430" y2="182" stroke="#818cf8" stroke-width="2" marker-start="url(#arrowIndigo)" marker-end="url(#arrowIndigo)"/>
+  <text class="link-label" x="399" y="174" text-anchor="middle" fill="#a5b4fc">login</text>
+
+  <line x1="368" y1="388" x2="430" y2="388" stroke="#818cf8" stroke-width="2" marker-start="url(#arrowIndigo)" marker-end="url(#arrowIndigo)"/>
+  <text class="link-label" x="399" y="380" text-anchor="middle" fill="#a5b4fc">sync</text>
+
+  <rect x="375" y="450" width="50" height="60" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text class="link-label" x="400" y="470" text-anchor="middle" fill="#c7d2fe">HTTPS</text>
+  <text class="link-label" x="400" y="485" text-anchor="middle" fill="#c7d2fe">JSON</text>
+  <text class="link-label" x="400" y="500" text-anchor="middle" fill="#c7d2fe">+ JWT</text>
+
+  <!-- ================= CONNECTIONS API <-> DATA ================= -->
+  <line x1="852" y1="182" x2="898" y2="182" stroke="#34d399" stroke-width="2" marker-start="url(#arrowEmerald)" marker-end="url(#arrowEmerald)"/>
+  <text class="link-label" x="875" y="174" text-anchor="middle" fill="#6ee7b7">SQL</text>
+
+  <line x1="852" y1="298" x2="898" y2="298" stroke="#34d399" stroke-width="2" marker-start="url(#arrowEmerald)" marker-end="url(#arrowEmerald)"/>
+  <text class="link-label" x="875" y="290" text-anchor="middle" fill="#6ee7b7">files</text>
+
+  <line x1="852" y1="400" x2="898" y2="400" stroke="#fbbf24" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="link-label" x="875" y="392" text-anchor="middle" fill="#fcd34d">predict</text>
+
+  <line x1="852" y1="492" x2="898" y2="492" stroke="#34d399" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="link-label" x="875" y="484" text-anchor="middle" fill="#6ee7b7">read</text>
+
+  <!-- ================= BOTTOM FLOW STRIP ================= -->
+  <rect x="28" y="744" width="1184" height="40" rx="12" fill="#111c33" stroke="#334155"/>
+  <text class="step" x="46" y="769">Demo flow</text>
+  <text class="step-text" x="128" y="769">1  Discreet trigger  →  2  10 s countdown (cancel allowed)  →  3  Alerts to authorized guardians  →  4  Guardian ack = Delivered  →  5  Evidence, verify + report  →  6  Offline queue syncs safely</text>
+</svg>
